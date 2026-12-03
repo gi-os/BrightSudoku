@@ -53,6 +53,7 @@ import com.thelightphone.sdk.ui.LightTheme
 import com.thelightphone.sdk.ui.LightThemeController
 import com.thelightphone.sdk.ui.LightThemeTokens
 import com.thelightphone.sdk.ui.lightClickable
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -125,7 +126,11 @@ class HomeScreen(
      */
     private fun promptForSeed() {
         editText(title = "Seed", text = "") { result ->
-            if (result is LightTextEditResult.Submitted) viewModel.playTypedSeed(result.text)
+            // The SDK can hand this over while its own keyboard screen is still on top, so
+            // the seed is played one turn of the main loop later, once that screen is gone.
+            if (result is LightTextEditResult.Submitted) {
+                CoroutineScope(Dispatchers.Main).launch { viewModel.playTypedSeed(result.text) }
+            }
         }
     }
 
