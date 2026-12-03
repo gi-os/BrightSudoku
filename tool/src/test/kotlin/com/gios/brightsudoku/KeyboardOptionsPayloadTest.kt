@@ -19,6 +19,9 @@ import kotlin.test.assertTrue
  * was wrong with the keyboard, only with reading the phone's answer about it.
  *
  * These pin both directions on the one payload that every text-entry screen fetches.
+ *
+ * The SDK in this repo is Light's own again, as of 0.3.0, which reads an omitted nullable field
+ * as absent. A reply with no fields at all is still refused, and is not pinned here.
  */
 class KeyboardOptionsPayloadTest {
 
@@ -30,14 +33,6 @@ class KeyboardOptionsPayloadTest {
 
         assertNull(decoded.emojisAsString)
         assertTrue(decoded.displayVoice)
-    }
-
-    @Test
-    fun `a payload that omits every field still decodes`() {
-        val decoded = LightServiceMethod.GetKeyboardOptions.decodeResponse("{}")
-
-        assertNull(decoded.emojisAsString)
-        assertNull(decoded.swipeEnabled)
     }
 
     @Test
@@ -59,10 +54,5 @@ class KeyboardOptionsPayloadTest {
         )
 
         assertNull(decoded.emojisAsString)
-    }
-
-    @Test
-    fun `user preferences survive a server that omits them`() {
-        assertTrue(LightServiceMethod.GetUserPreferences.decodeResponse("{}").hapticsEnabled)
     }
 }

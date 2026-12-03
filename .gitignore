@@ -29,6 +29,7 @@ out/
 bin/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
+!/builder/bin/
 
 ### NetBeans ###
 /nbproject/private/
@@ -57,3 +58,6 @@ __pycache__/
 !sdk/keys/lightsdk-dev.jks
 *.keystore
 keystore.properties
+
+### Signing keys ###
+/signer/keys/
